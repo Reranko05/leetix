@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Leetix: Company Insights",
+  "description": "Company-specific LeetCode insights, practice workflows, progress tracking, and revision reminders.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://www.leetcode.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://www.leetcode.com/*"
+      ],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/leetcode_extension_indexes.json"],
+      "matches": [
+        "https://leetcode.com/*",
+        "https://www.leetcode.com/*"
+      ]
+    }
+  ]
+}
